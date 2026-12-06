@@ -1,0 +1,44 @@
+@import '@fontsource/ibm-plex-sans/300.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg: 255 255 255;
+  --c-nav: 244 244 244;
+  --c-surface: 244 244 244;
+  --c-field: 233 233 233;
+  --c-line: 198 198 198;
+  --c-fg: 22 22 22;
+  --c-muted: 82 82 82;
+  --c-link: 15 98 254;
+}
+.dark {
+  --c-bg: 22 22 22;
+  --c-nav: 22 22 22;
+  --c-surface: 38 38 38;
+  --c-field: 57 57 57;
+  --c-line: 82 82 82;
+  --c-fg: 244 244 244;
+  --c-muted: 168 168 168;
+  --c-link: 120 169 255;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { @apply bg-bg text-fg font-sans antialiased; margin: 0; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-3 px-4 py-3 text-sm font-normal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-hover; }
+  .btn-secondary { @apply btn bg-field text-fg hover:bg-line/60; }
+  .btn-danger { @apply btn bg-badge text-white hover:opacity-90; }
+  .input { @apply w-full bg-field px-4 py-3 text-sm text-fg placeholder:text-muted border-0 border-b border-line focus:outline focus:outline-2 focus:outline-primary; }
+  .link { @apply text-link underline underline-offset-2 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary; }
+  .bg-books { background: #0e3a73 url('/books-bg.svg') center / cover no-repeat fixed; }
+}
