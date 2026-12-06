@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+.pgdata/
+.env
+coverage/
+*.log
+*.tsbuildinfo
+# Source training deck and its mockups are not part of this repo
+requirements/
